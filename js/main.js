@@ -130,3 +130,23 @@
     opener = null;
   });
 })();
+// Get a price (Arben 18 Nov 2026): the "Request a quote" link opens the visitor's own email app with the answers filled in; nothing is sent from the page.
+(function () {
+  var box = document.querySelector('.quote-form');
+  var send = box && box.querySelector('.quote-send');
+  if (!send) return;
+  function fill() {
+    var needs = [].map.call(box.querySelectorAll('input[name=need]:checked'), function (i) { return i.value; });
+    var biz = box.querySelector('input[name=business]').value.trim();
+    var note = box.querySelector('textarea[name=note]').value.trim();
+    var lines = ['Hello Lena,', '', 'I would like a price for: ' + (needs.length ? needs.join(', ') : 'please tell me what you offer') + '.'];
+    if (biz) lines.push('My business: ' + biz + '.');
+    if (note) lines.push('', note);
+    lines.push('', 'Thank you');
+    var subject = 'Price request (olmemedia.com)' + (biz ? ': ' + biz : '');
+    send.href = 'mailto:lena@olmemedia.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
+  }
+  box.addEventListener('input', fill);
+  box.addEventListener('change', fill);
+  fill();
+})();

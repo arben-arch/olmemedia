@@ -42,3 +42,24 @@ main{flex:1 0 auto;width:100%}img{display:block;max-width:100%;height:auto}h1,h2
 /* Discount made obvious (Arben 12 Nov): bigger old price, red diagonal strike, red −71% badge */.price>.was{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:1rem}.price .was s{position:relative;width:auto;font-family:Bricolage,sans-serif;font-size:clamp(1.7rem,2.7vw,2.5rem);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--mute);text-decoration:none}.price .was s::after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:3px;border-radius:2px;background:#B8432B;transform:rotate(-14deg)}.price .was em{font-style:normal;font-weight:800;font-size:.95rem;line-height:1;padding:6px 10px;border-radius:999px;background:#B8432B;color:#fff;white-space:nowrap}.growth .price .was s{color:var(--cream);opacity:.8}.growth .price .was s::after{background:#E36A4F}@media(max-width:700px){.plan .price>.was{font-size:1rem;margin-bottom:4px;gap:8px}.plan .price .was s{font-size:1.5rem}.plan .price .was em{font-size:.82rem;padding:5px 8px}}
 /* From 1 Dec 2026 (OFFER=0 build): no offer, so no lime or green price. */
 .no-offer .price>b{color:var(--olive)}.no-offer .growth .price>b{color:var(--cream)}.no-offer .plan-grid{margin-bottom:28px}
+/* Get a price (Arben 18 Nov 2026: no packages, request a quote). */
+.quote .old-anchor{display:block;position:relative;top:-20px}
+.quote-form{max-width:640px;display:grid;gap:20px}
+.quote-form fieldset{min-width:0;margin:0;padding:0;border:0}
+.quote-form legend,.quote-form .field>span{display:block;margin-bottom:9px;font-weight:800;color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;width:1px;height:1px;opacity:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--olive);font-weight:700}
+.chip input:checked+span{border-color:var(--olive);background:var(--olive);color:var(--cream)}
+.chip input:checked+span::before{content:"\2713\00a0"}
+.chip input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:3px}
+.field input,.field textarea{display:block;width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem}
+.field textarea{resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.field small{font-weight:500;color:var(--mute)}
+.quote-form .button{justify-self:start}
+.quote-small{max-width:560px;color:var(--mute);font-size:.88rem}
+.quote-small a{color:inherit}
+.quote-form legend{padding:0}
+.doc a.button-dark,.doc a.button-dark:hover{color:var(--cream);text-decoration:none}
